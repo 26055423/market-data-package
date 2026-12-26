@@ -31,6 +31,8 @@ python -m unittest discover -s tests -v
 
 ## 规范入口
 
+- [共享行情、独立讲解、配音、音效与字幕（可选模块 0.2.0 草案）](spec/tracks.md)
+
 - [指标、预热、重绘与范围预设](spec/indicators.md)
 - [Vegas 与私有 OB 回放示例](examples/indicators.json)
 
