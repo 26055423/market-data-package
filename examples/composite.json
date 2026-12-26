@@ -1,0 +1,897 @@
+{
+  "format": "MDP",
+  "core_version": "0.2.0",
+  "revision_id": "composite",
+  "parents": [],
+  "created_ms": 1797595800000,
+  "metadata": {
+    "synthetic": true
+  },
+  "modules": {
+    "mdp.instruments": {
+      "version": "0.2.0",
+      "required": true,
+      "data": {
+        "items": [
+          {
+            "id": "inst0",
+            "symbol": "XAUUSD",
+            "digits": 2,
+            "tick_size": 0.01,
+            "contract_size": 100,
+            "currency": "USD",
+            "timezone": "UTC",
+            "sessions": [
+              [1797595200000,1797595500000]
+            ],
+            "spread_points": 12
+          },
+          {
+            "id": "inst1",
+            "symbol": "NAS100",
+            "digits": 2,
+            "tick_size": 0.01,
+            "contract_size": 1,
+            "currency": "USD",
+            "timezone": "UTC",
+            "sessions": [
+              [1797595200000,1797595500000]
+            ],
+            "spread_points": 12
+          }
+        ]
+      }
+    },
+    "mdp.markets": {
+      "version": "0.2.0",
+      "required": true,
+      "data": {
+        "items": [
+          {
+            "id": "gold",
+            "instrument_id": "inst0",
+            "source": "srv:MDP-Synthetic",
+            "price_type": "bid",
+            "volume_type": "tick",
+            "series": [
+              {
+                "tf": "M1",
+                "range_ms": [1797595200000,1797595500000],
+                "delivery": "embedded",
+                "coverage": "complete",
+                "origin": "synthetic",
+                "added_in": "composite",
+                "rows": [
+                  [1797595200000,2650,2650.21,2649.97,2650.17,10],
+                  [1797595260000,2650.17,2650.38,2650.14,2650.34,10],
+                  [1797595320000,2650.34,2650.38,2650.14,2650.17,10],
+                  [1797595380000,2650.17,2650.38,2650.14,2650.34,10],
+                  [1797595440000,2650.34,2650.38,2650.14,2650.17,10]
+                ]
+              }
+            ],
+            "ticks": [
+              {
+                "time_ms": 1797595200000,
+                "bid": 2650,
+                "ask": 2650.12
+              }
+            ]
+          },
+          {
+            "id": "comparison",
+            "instrument_id": "inst0",
+            "source": "srv:Demo-B",
+            "price_type": "bid",
+            "volume_type": "tick",
+            "series": [
+              {
+                "tf": "M1",
+                "range_ms": [1797595200000,1797595500000],
+                "delivery": "embedded",
+                "coverage": "complete",
+                "origin": "synthetic",
+                "added_in": "composite",
+                "rows": [
+                  [1797595200000,2650.5,2650.71,2650.47,2650.67,10],
+                  [1797595260000,2650.67,2650.88,2650.64,2650.84,10],
+                  [1797595320000,2650.84,2650.88,2650.64,2650.67,10],
+                  [1797595380000,2650.67,2650.88,2650.64,2650.84,10],
+                  [1797595440000,2650.84,2650.88,2650.64,2650.67,10]
+                ]
+              }
+            ],
+            "ticks": [
+              {
+                "time_ms": 1797595200000,
+                "bid": 2650.5,
+                "ask": 2650.62
+              }
+            ]
+          },
+          {
+            "id": "index",
+            "instrument_id": "inst1",
+            "source": "srv:Demo-B",
+            "price_type": "bid",
+            "volume_type": "tick",
+            "series": [
+              {
+                "tf": "M1",
+                "range_ms": [1797595200000,1797595500000],
+                "delivery": "embedded",
+                "coverage": "complete",
+                "origin": "synthetic",
+                "added_in": "composite",
+                "rows": [
+                  [1797595200000,20650,20650.21,20649.97,20650.17,10],
+                  [1797595260000,20650.17,20650.38,20650.14,20650.34,10],
+                  [1797595320000,20650.34,20650.38,20650.14,20650.17,10],
+                  [1797595380000,20650.17,20650.38,20650.14,20650.34,10],
+                  [1797595440000,20650.34,20650.38,20650.14,20650.17,10]
+                ]
+              }
+            ],
+            "ticks": [
+              {
+                "time_ms": 1797595200000,
+                "bid": 20650,
+                "ask": 20650.12
+              }
+            ]
+          }
+        ]
+      },
+      "schema": "#/$defs/market",
+      "dependencies": {
+        "mdp.instruments": "0.2.0"
+      },
+      "capabilities": [
+        "bars",
+        "ticks"
+      ],
+      "metadata": {
+        "synthetic": true
+      }
+    },
+    "mdp.scenes": {
+      "version": "0.2.0",
+      "required": false,
+      "data": {
+        "items": [
+          {
+            "id": "grid",
+            "layout": {
+              "rows": [0.55,0.45],
+              "columns": [0.6,0.4]
+            },
+            "active_cell": "pane0",
+            "cells": [
+              {
+                "id": "pane0",
+                "market_id": "gold",
+                "tf": "M1",
+                "range_ms": [1797595200000,1797595500000],
+                "price_scale": "auto",
+                "indicator_ids": [
+                  "vegas"
+                ],
+                "bar_spacing": 9,
+                "right_offset": 2,
+                "price_range": [2648,2652]
+              },
+              {
+                "id": "pane1",
+                "market_id": "gold",
+                "tf": "M1",
+                "range_ms": [1797595320000,1797595500000],
+                "price_scale": "auto"
+              },
+              {
+                "id": "pane2",
+                "market_id": "comparison",
+                "tf": "M1",
+                "range_ms": [1797595200000,1797595500000],
+                "price_scale": "auto"
+              },
+              {
+                "id": "pane3",
+                "market_id": "index",
+                "tf": "M1",
+                "range_ms": [1797595200000,1797595500000],
+                "price_scale": "auto"
+              }
+            ],
+            "drawing_ids": [
+              "start"
+            ]
+          },
+          {
+            "id": "single",
+            "layout": {
+              "rows": [
+                1
+              ],
+              "columns": [
+                1
+              ]
+            },
+            "active_cell": "focus",
+            "cells": [
+              {
+                "id": "focus",
+                "market_id": "gold",
+                "tf": "M1",
+                "range_ms": [1797595200000,1797595500000],
+                "price_scale": "auto"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "mdp.drawings": {
+      "version": "0.2.0",
+      "required": false,
+      "data": {
+        "items": [
+          {
+            "id": "start",
+            "cell_id": "pane0",
+            "kind": "trendline",
+            "points": [
+              [1797595200000,2650],
+              [1797595260000,2650.2]
+            ],
+            "extensions": {
+              "org.example.color": {
+                "label": "教学"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mdp.indicators": {
+      "version": "0.2.0",
+      "required": false,
+      "data": {
+        "items": [
+          {
+            "id": "vegas",
+            "tf": "M1",
+            "definition": {
+              "algorithm": "ema.close.v1",
+              "periods": [12,144,169,576,676]
+            },
+            "initial_state": {
+              "previous_open_ms": 1797595140000,
+              "values": [2649.9,2649.5,2649.4,2648.5,2648.3]
+            },
+            "outputs": [
+              {
+                "type": "line",
+                "id": "ema12",
+                "points": [
+                  [1797595200000,2649.9415384615386],
+                  [1797595260000,2650.0028402366866],
+                  [1797595320000,2650.0285571233503],
+                  [1797595380000,2650.0764714120655],
+                  [1797595440000,2650.0908604255937]
+                ]
+              },
+              {
+                "type": "line",
+                "id": "ema144",
+                "points": [
+                  [1797595200000,2649.5092413793104],
+                  [1797595260000,2649.520700118906],
+                  [1797595320000,2649.529655979335],
+                  [1797595380000,2649.540833138241],
+                  [1797595440000,2649.5495113018515]
+                ]
+              },
+              {
+                "type": "line",
+                "id": "ema169",
+                "points": [
+                  [1797595200000,2649.4090588235294],
+                  [1797595260000,2649.4200110726642],
+                  [1797595320000,2649.4288344718093],
+                  [1797595380000,2649.4395540662586],
+                  [1797595440000,2649.448147547832]
+                ]
+              },
+              {
+                "type": "line",
+                "id": "ema576",
+                "points": [
+                  [1797595200000,2648.505788561525],
+                  [1797595260000,2648.5121463134783],
+                  [1797595320000,2648.517892773397],
+                  [1797595380000,2648.5242085696764],
+                  [1797595440000,2648.529913219348]
+                ]
+              },
+              {
+                "type": "line",
+                "id": "ema676",
+                "points": [
+                  [1797595200000,2648.3055243722306],
+                  [1797595260000,2648.311534639964],
+                  [1797595320000,2648.317024936449],
+                  [1797595380000,2648.3230012291033],
+                  [1797595440000,2648.3284576508786]
+                ]
+              }
+            ],
+            "market_id": "gold"
+          }
+        ]
+      }
+    },
+    "mdp.notes": {
+      "version": "0.2.0",
+      "required": false,
+      "data": {
+        "items": [
+          {
+            "id": "note",
+            "title": "支撑位",
+            "body": "观察两个报价源",
+            "tags": [
+              "OB"
+            ],
+            "sections": [
+              {
+                "id": "section",
+                "title": "依据",
+                "body": "观察影线"
+              }
+            ],
+            "annotations": [
+              {
+                "target_id": "start",
+                "text": "趋势线"
+              }
+            ],
+            "rich_text": {
+              "format": "plain",
+              "text": "观察两个报价源"
+            }
+          }
+        ]
+      }
+    },
+    "mdp.media": {
+      "version": "0.2.0",
+      "required": false,
+      "data": {
+        "items": [
+          {
+            "id": "a-zh",
+            "delivery": "reference",
+            "mime": "audio/ogg",
+            "duration_ms": 60000,
+            "resource_key": "demo/a-zh.ogg"
+          },
+          {
+            "id": "a-en",
+            "delivery": "reference",
+            "mime": "audio/ogg",
+            "duration_ms": 60000,
+            "resource_key": "demo/a-en.ogg"
+          },
+          {
+            "id": "b-zh",
+            "delivery": "reference",
+            "mime": "audio/ogg",
+            "duration_ms": 45000,
+            "resource_key": "demo/b-zh.ogg"
+          },
+          {
+            "id": "bell",
+            "delivery": "reference",
+            "mime": "audio/ogg",
+            "duration_ms": 500,
+            "resource_key": "demo/bell.ogg"
+          },
+          {
+            "id": "click",
+            "delivery": "reference",
+            "mime": "audio/ogg",
+            "duration_ms": 500,
+            "resource_key": "demo/click.ogg"
+          }
+        ]
+      }
+    },
+    "mdp.anchors": {
+      "version": "0.2.0",
+      "required": false,
+      "data": {
+        "items": [
+          {
+            "id": "anchor0",
+            "object_id": "note",
+            "recording_id": "a",
+            "range_ms": [10000,20000]
+          },
+          {
+            "id": "anchor1",
+            "object_id": "note",
+            "recording_id": "b",
+            "range_ms": [20000,30000]
+          }
+        ]
+      }
+    },
+    "mdp.recordings": {
+      "version": "0.2.0",
+      "required": false,
+      "data": {
+        "items": [
+          {
+            "id": "a",
+            "author": "teacher-a",
+            "scene_id": "grid",
+            "duration_ms": 60000,
+            "initial_market_time_ms": 1797595380000,
+            "events": [
+              {
+                "at_ms": 10000,
+                "seq": 1,
+                "type": "drawing.create",
+                "payload": {
+                  "id": "support-a",
+                  "cell_id": "pane0",
+                  "kind": "horizontal",
+                  "points": [
+                    [1797595200000,2650.1]
+                  ]
+                }
+              },
+              {
+                "at_ms": 15000,
+                "seq": 2,
+                "type": "market.seek",
+                "payload": {
+                  "market_time_ms": 1797595440000
+                }
+              },
+              {
+                "type": "drawing.update",
+                "payload": {
+                  "id": "support-a",
+                  "cell_id": "pane0",
+                  "kind": "horizontal",
+                  "points": [
+                    [1797595200000,2650.13]
+                  ]
+                },
+                "seq": 3,
+                "at_ms": 20000,
+                "extensions": {
+                  "org.example.step": {
+                    "key": "adjust"
+                  }
+                }
+              },
+              {
+                "type": "view.change",
+                "payload": {
+                  "cell_id": "pane0",
+                  "range_ms": [1797595260000,1797595440000]
+                },
+                "seq": 4,
+                "at_ms": 25000
+              },
+              {
+                "type": "note.edit",
+                "payload": {
+                  "id": "note",
+                  "body": "支撑位已调整"
+                },
+                "seq": 5,
+                "at_ms": 30000
+              },
+              {
+                "type": "drawing.delete",
+                "payload": {
+                  "id": "support-a"
+                },
+                "seq": 6,
+                "at_ms": 35000
+              },
+              {
+                "type": "timeframe.change",
+                "payload": {
+                  "cell_id": "pane0",
+                  "tf": "M1"
+                },
+                "seq": 7,
+                "at_ms": 40000
+              }
+            ],
+            "tracks": [
+              {
+                "id": "a-voice-zh",
+                "role": "voice",
+                "language": "zh",
+                "clips": [
+                  {
+                    "asset_id": "a-zh",
+                    "range_ms": [0,60000],
+                    "in_ms": 0
+                  }
+                ]
+              },
+              {
+                "id": "a-voice-en",
+                "role": "voice",
+                "language": "en",
+                "clips": [
+                  {
+                    "asset_id": "a-en",
+                    "range_ms": [0,60000],
+                    "in_ms": 0
+                  }
+                ]
+              },
+              {
+                "id": "a-bell",
+                "role": "effects",
+                "clips": [
+                  {
+                    "asset_id": "bell",
+                    "range_ms": [10000,10500],
+                    "in_ms": 0
+                  }
+                ]
+              },
+              {
+                "id": "a-click",
+                "role": "effects",
+                "clips": [
+                  {
+                    "asset_id": "click",
+                    "range_ms": [10000,10500],
+                    "in_ms": 0
+                  }
+                ]
+              },
+              {
+                "id": "a-text-zh",
+                "role": "subtitles",
+                "language": "zh",
+                "cues": [
+                  {
+                    "range_ms": [0,10000],
+                    "text": "观察行情"
+                  },
+                  {
+                    "range_ms": [10000,60000],
+                    "text": "支撑位 2650.10"
+                  }
+                ]
+              },
+              {
+                "id": "a-text-en",
+                "role": "subtitles",
+                "language": "en",
+                "cues": [
+                  {
+                    "range_ms": [0,10000],
+                    "text": "Review the chart"
+                  },
+                  {
+                    "range_ms": [10000,60000],
+                    "text": "Support 2650.10"
+                  }
+                ]
+              }
+            ],
+            "defaults": {
+              "voice": "a-voice-zh",
+              "effects": "a-bell",
+              "subtitles": "a-text-zh"
+            }
+          },
+          {
+            "id": "b",
+            "author": "teacher-b",
+            "scene_id": "single",
+            "duration_ms": 45000,
+            "initial_market_time_ms": 1797595380000,
+            "events": [
+              {
+                "at_ms": 20000,
+                "seq": 1,
+                "type": "drawing.create",
+                "payload": {
+                  "id": "support-b",
+                  "cell_id": "focus",
+                  "kind": "horizontal",
+                  "points": [
+                    [1797595200000,2650.07]
+                  ]
+                }
+              },
+              {
+                "at_ms": 25000,
+                "seq": 2,
+                "type": "market.seek",
+                "payload": {
+                  "market_time_ms": 1797595440000
+                }
+              }
+            ],
+            "tracks": [
+              {
+                "id": "b-voice-zh",
+                "role": "voice",
+                "language": "zh",
+                "clips": [
+                  {
+                    "asset_id": "b-zh",
+                    "range_ms": [0,45000],
+                    "in_ms": 0
+                  }
+                ]
+              },
+              {
+                "id": "b-bell",
+                "role": "effects",
+                "clips": [
+                  {
+                    "asset_id": "bell",
+                    "range_ms": [20000,20500],
+                    "in_ms": 0
+                  }
+                ]
+              },
+              {
+                "id": "b-click",
+                "role": "effects",
+                "clips": [
+                  {
+                    "asset_id": "click",
+                    "range_ms": [20000,20500],
+                    "in_ms": 0
+                  }
+                ]
+              },
+              {
+                "id": "b-text-zh",
+                "role": "subtitles",
+                "language": "zh",
+                "cues": [
+                  {
+                    "range_ms": [0,20000],
+                    "text": "观察行情"
+                  },
+                  {
+                    "range_ms": [20000,45000],
+                    "text": "支撑位 2650.07"
+                  }
+                ]
+              },
+              {
+                "id": "b-text-en",
+                "role": "subtitles",
+                "language": "en",
+                "cues": [
+                  {
+                    "range_ms": [0,20000],
+                    "text": "Review the chart"
+                  },
+                  {
+                    "range_ms": [20000,45000],
+                    "text": "Support 2650.07"
+                  }
+                ]
+              }
+            ],
+            "defaults": {
+              "voice": "b-voice-zh",
+              "effects": "b-bell",
+              "subtitles": "b-text-zh"
+            }
+          }
+        ]
+      }
+    },
+    "mdp.checkpoints": {
+      "version": "0.2.0",
+      "required": false,
+      "data": {
+        "items": [
+          {
+            "id": "cp",
+            "recording_id": "a",
+            "at_ms": 20000,
+            "next_event": 3,
+            "state": {
+              "market_time_ms": 1797595440000,
+              "cells": {
+                "pane0": {
+                  "id": "pane0",
+                  "market_id": "gold",
+                  "tf": "M1",
+                  "range_ms": [1797595200000,1797595500000],
+                  "price_scale": "auto",
+                  "indicator_ids": [
+                    "vegas"
+                  ],
+                  "bar_spacing": 9,
+                  "right_offset": 2,
+                  "price_range": [2648,2652]
+                },
+                "pane1": {
+                  "id": "pane1",
+                  "market_id": "gold",
+                  "tf": "M1",
+                  "range_ms": [1797595320000,1797595500000],
+                  "price_scale": "auto"
+                },
+                "pane2": {
+                  "id": "pane2",
+                  "market_id": "comparison",
+                  "tf": "M1",
+                  "range_ms": [1797595200000,1797595500000],
+                  "price_scale": "auto"
+                },
+                "pane3": {
+                  "id": "pane3",
+                  "market_id": "index",
+                  "tf": "M1",
+                  "range_ms": [1797595200000,1797595500000],
+                  "price_scale": "auto"
+                }
+              },
+              "drawings": {
+                "start": {
+                  "id": "start",
+                  "cell_id": "pane0",
+                  "kind": "trendline",
+                  "points": [
+                    [1797595200000,2650],
+                    [1797595260000,2650.2]
+                  ],
+                  "extensions": {
+                    "org.example.color": {
+                      "label": "教学"
+                    }
+                  }
+                },
+                "support-a": {
+                  "id": "support-a",
+                  "cell_id": "pane0",
+                  "kind": "horizontal",
+                  "points": [
+                    [1797595200000,2650.13]
+                  ]
+                }
+              },
+              "notes": {
+                "note": {
+                  "id": "note",
+                  "title": "支撑位",
+                  "body": "观察两个报价源",
+                  "tags": [
+                    "OB"
+                  ],
+                  "sections": [
+                    {
+                      "id": "section",
+                      "title": "依据",
+                      "body": "观察影线"
+                    }
+                  ],
+                  "annotations": [
+                    {
+                      "target_id": "start",
+                      "text": "趋势线"
+                    }
+                  ],
+                  "rich_text": {
+                    "format": "plain",
+                    "text": "观察两个报价源"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "mdp.trades": {
+      "version": "0.2.0",
+      "required": false,
+      "data": {
+        "items": [
+          {
+            "id": "trade-order",
+            "kind": "order",
+            "market_id": "gold",
+            "time_ms": 1797595320000,
+            "side": "buy",
+            "volume": 1,
+            "price": 2650.14
+          },
+          {
+            "id": "trade-execution",
+            "kind": "execution",
+            "market_id": "gold",
+            "time_ms": 1797595320000,
+            "side": "buy",
+            "volume": 1,
+            "price": 2650.14,
+            "order_id": "trade-order",
+            "position_id": "trade-position"
+          },
+          {
+            "id": "trade-position",
+            "kind": "position",
+            "market_id": "gold",
+            "time_ms": 1797595320000,
+            "side": "buy",
+            "volume": 1,
+            "price": 2650.14
+          },
+          {
+            "id": "trade-plan",
+            "kind": "plan",
+            "market_id": "gold",
+            "time_ms": 1797595320000,
+            "side": "buy",
+            "volume": 1,
+            "price": 2650.14
+          }
+        ]
+      }
+    },
+    "mdp.relations": {
+      "version": "0.2.0",
+      "required": false,
+      "data": {
+        "items": [
+          {
+            "id": "rel",
+            "from_id": "note",
+            "to_id": "trade-plan",
+            "type": "explains"
+          }
+        ]
+      }
+    },
+    "mdp.coverage": {
+      "version": "0.2.0",
+      "required": false,
+      "data": {
+        "status": "partial",
+        "gaps": [],
+        "missing_assets": [
+          "a-zh",
+          "a-en",
+          "b-zh",
+          "bell",
+          "click"
+        ]
+      }
+    },
+    "mdp.range-policy": {
+      "version": "0.2.0",
+      "required": false,
+      "data": {
+        "anchor_ms": 1797595200000,
+        "periods": {
+          "M1": {
+            "mode": "time_range",
+            "range_ms": [1797595200000,1797595500000]
+          }
+        }
+      }
+    }
+  }
+}
