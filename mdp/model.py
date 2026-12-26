@@ -12,6 +12,8 @@ LEGACY = "0.1.0"
 OLD = {"market", "scene", "recording", "notes", "anchors", "indicators", "range-policy"}
 SCHEMA = json.loads(Path(__file__).with_name("core-0.2.schema.json").read_text(encoding="utf8"))
 KNOWN = set(SCHEMA["properties"]["modules"]["properties"])
+LEGACY_VALIDATOR = Draft202012Validator(json.loads(
+ Path(__file__).with_name("core-0.1.schema.json").read_text(encoding="utf8")))
 VALIDATOR = Draft202012Validator(SCHEMA)
 
 
@@ -72,6 +74,7 @@ def market_check(m, ids):
   if mode == "reference":
    check(b.get("resource_key"), "reference missing key")
   if b["coverage"] == "complete":
+   check(not b.get("gaps"),"complete with gaps")
    check(mode == "reference" or b.get("rows"), "false completeness")
   if b["coverage"] in ("empty", "missing"):
    check(not b.get("rows"), "unexpected rows")
@@ -144,7 +147,7 @@ def _validate(p):
  check(p["revision_id"] not in p["parents"], "self parent")
  modules = p["modules"]
  if p["core_version"] == LEGACY:
-  check(bool(modules), "empty package")
+  check(LEGACY_VALIDATOR.is_valid(p), "invalid legacy envelope")
   for k,m in modules.items():
    check(isinstance(m["data"],dict) and type(m["required"]) is bool, "legacy module")
    if m["required"]:
@@ -175,11 +178,34 @@ def _validate(p):
  for inst in instruments.values():
   for pair in inst["sessions"]:
    interval(pair)
+ policy = modules.get("mdp.range-policy",{})
+ if policy.get("version")==V:
+  for rule in policy["data"]["periods"].values():
+   if rule["mode"] in ("bar_count","adaptive"):
+    check(rule["before"] + rule["after"] > 0,"empty policy")
+   else:
+    interval(rule["range_ms"])
  for m in markets.values():
   find(instruments,m["instrument_id"])
   market_check(m,gaps)
+  ticks = m.get("ticks",[])
+  check(all(q["ask"]>=q["bid"] for q in ticks),"negative spread")
+  check(all(a["time_ms"]<=b["time_ms"] for a,b in zip(ticks,ticks[1:])),"tick order")
  for ind in indicators.values():
-  find(markets,ind["market_id"])
+  feed = find(markets,ind["market_id"])
+  check(any(b["tf"]==ind["tf"] for b in feed["series"]),"indicator timeframe")
+  outputs = index(ind.get("outputs",[]))
+  previous = (-1,-1)
+  for e in ind.get("events",[]):
+   at = e["at_ms"],e["seq"]
+   check(previous < at and at[0] < find(recs,ind["recording_id"])["duration_ms"],"redraw time")
+   previous = at
+   if e["op"]=="delete":
+    del outputs[e["id"]]
+   else:
+    key = e["output"]["id"]
+    check((key in outputs)==(e["op"]=="update"),"redraw lifecycle")
+    outputs[key] = e["output"]
   check("definition" in ind or "outputs" in ind, "indicator content")
  for d in drawings.values():
   find(cells,d["cell_id"])
@@ -246,5 +272,7 @@ def _validate(p):
  summary = modules.get("mdp.coverage",{})
  if summary.get("version")==V:
   for k,v in report.items():
+   if k=="status" and v=="unknown" and summary["data"][k]=="complete":
+    continue
    check(summary["data"][k]==v,"stale coverage: "+k)
  return dict(report,unsupported=unsupported)

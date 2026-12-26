@@ -2,7 +2,23 @@
 
 **MDP** 用一份可交换的数据描述市场、图表上的分析、讲解过程以及它们之间的关系。它可以只包含一段行情，也可以带有多周期 K 线、画线、笔记和操作时间轴。
 
-**当前状态为 0.1.0 讨论稿。** 仓库包含核心封装规范、JSON Schema、合成样例与 Python 参考测试。尚未发布 1.0，没有绑定交易平台或图表引擎。
+**Core 0.2.0 · Python SDK 与文件容器 0.3.0**，当前为本地开发版。0.1.0 样例继续作为兼容性基线。
+
+## 快速验证
+
+```sh
+python -m pip install .
+python -m mdp inspect examples/composite.mdp
+python -m mdp seek examples/composite.mdp a 20000
+python -m mdp pack examples/composite.json my-copy.mdp
+python -m unittest discover -s tests -v
+```
+
+- [0.2 核心与 14 个模块](spec/core-0.2.md) · [机器契约](mdp/core-0.2.schema.json)
+- [四窗口双讲师样例](examples/composite.json) · [离线容器](examples/composite.mdp)
+- [Python API](spec/sdk.md) · [ZIP 格式与限制](spec/container.md) · [路线图](spec/roadmap.md)
+
+综合样例共享三条行情轨，含模拟成交、讲解字幕和检查点。音频为外部引用，检查报告明确显示五个未内嵌资源。所有案例均为合成数据。
 
 ## 从一份讲解开始
 
@@ -19,17 +35,7 @@
 
 跳到第 25 秒，只应出现趋势线与支撑位。点选最后一段笔记时，应用可以跳到第 40 秒。播放、高亮、交易模拟和训练数据选择都由应用实现。示例只包含操作和文字，没有音频文件。
 
-## 在本地验证
-
-在仓库根目录使用 Python 3.10 或更新版本，无需安装第三方包。
-
-```sh
-python -m unittest discover -s tests -v
-```
-
-测试覆盖补齐前后的行情、相邻时间区间、笔记定位、操作顺序、前后跳转与未知模块保留。它们验证本仓库样例中的约定，不能替代完整的互操作认证。
-
-## 规范入口
+## 0.1 兼容资料
 
 - [共享行情、独立讲解、配音、音效与字幕（可选模块 0.2.0 草案）](spec/tracks.md)
 
@@ -41,5 +47,3 @@ python -m unittest discover -s tests -v
 - [可选模块与升级实例](spec/evolution.md)
 - [核心 JSON Schema](schemas/core.schema.json)
 - [样例参考实现](tools/reference.py)
-
-当前交换载体为单个 UTF-8 JSON 文件。压缩容器、音频载荷、列式行情编码和正式 SDK 留待后续版本。开发者可用任意语言实现相同的数据语义。
