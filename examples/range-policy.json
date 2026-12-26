@@ -1,0 +1,44 @@
+{
+  "version": "0.1.0",
+  "required": false,
+  "data": {
+    "anchor_ms": 1797595200000,
+    "periods": {
+      "M1": {
+        "mode": "adaptive",
+        "before": 1000,
+        "after": 500
+      },
+      "M5": {
+        "mode": "adaptive",
+        "before": 1000,
+        "after": 500
+      },
+      "M15": {
+        "mode": "adaptive",
+        "before": 1000,
+        "after": 500
+      },
+      "M30": {
+        "mode": "adaptive",
+        "before": 1000,
+        "after": 500
+      },
+      "H1": {
+        "mode": "adaptive",
+        "before": 1000,
+        "after": 500
+      },
+      "H4": {
+        "mode": "adaptive",
+        "before": 1000,
+        "after": 500
+      },
+      "D1": {
+        "mode": "adaptive",
+        "before": 500,
+        "after": 100
+      }
+    }
+  }
+}
