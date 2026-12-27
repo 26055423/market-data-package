@@ -2,7 +2,11 @@
 
 **MDP** 用一份可交换的数据描述市场、图表上的分析、讲解过程以及它们之间的关系。它可以只包含一段行情，也可以带有多周期 K 线、画线、笔记和操作时间轴。
 
-**Core 0.2.0 · Python SDK 与文件容器 0.3.0**，当前为本地开发版。0.1.0 样例继续作为兼容性基线。
+**Core 0.3.0 · Python SDK 0.4.0 · 文件容器 0.3.0**。保留 0.1 与 0.2 读写兼容。
+
+[跨播放器分屏契约](spec/core-0.3.md) · [Schema](mdp/core-0.3.schema.json) · [三格样例](examples/three-pane.mdp)
+
+运行 `python -m mdp seek examples/three-pane.mdp lesson 10000`，观察 M5 构图从居中切换到左侧四分之一。
 
 ## 快速验证
 

@@ -6,14 +6,14 @@ from time import time_ns
 from uuid import uuid4
 
 from . import container
-from .model import V, check, digest, find, index, items, project, validate
+from .model import V, MULTI, check, digest, find, index, items, map_point, project, validate
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 
 
-def create(modules, *, revision_id=None, created_ms=None):
- """Create a 0.2.0 envelope from explicit module descriptors."""
- p = dict(format="MDP", core_version=V, revision_id=revision_id or str(uuid4()),
+def create(modules, *, core_version=V, revision_id=None, created_ms=None):
+ """Create a 0.2 or 0.3 envelope from explicit module descriptors."""
+ p = dict(format="MDP", core_version=core_version, revision_id=revision_id or str(uuid4()),
           parents=[], created_ms=time_ns()//1000000 if created_ms is None else created_ms,
           modules=deepcopy(modules))
  validate(p)
@@ -65,9 +65,9 @@ def save(path, package, resources=None):
 
 
 def add_segment(package, market_id, donor, donor_id, segment_index=0):
- """Take a complete, non-conflicting segment from a validated 0.2 donor."""
+ """Take a complete, non-conflicting segment from a validated same-version donor."""
  for p in (package,donor):
-  check(p["core_version"]==V and not p.get("signatures"),"unsupported derivation")
+  check(p["core_version"]==package["core_version"] in (V,MULTI) and not p.get("signatures"),"unsupported derivation")
   validate(p)
  left = find(index(items(package,"markets")),market_id)
  right = find(index(items(donor,"markets")),donor_id)
@@ -106,7 +106,7 @@ def add_segment(package, market_id, donor, donor_id, segment_index=0):
  if "checksum" in m:
   m["checksum"] = digest(m["data"])
  summary = modules.get("mdp.coverage")
- if summary and summary["version"]==V:
+ if summary and summary["version"]==package["core_version"]:
   del modules["mdp.coverage"]
   report = validate(result)
   summary["data"].update({k:report[k] for k in ("status","gaps","missing_assets")})

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "market-data-package"
-version = "0.3.0"
+version = "0.4.0"
 description = "Local MDP reader, validator, replay projector and archive writer"
 requires-python = ">=3.10"
 dependencies = ["jsonschema>=4.22,<5"]

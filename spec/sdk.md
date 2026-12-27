@@ -1,4 +1,6 @@
-# Python SDK 0.3.0
+# Python SDK 0.4.0
+
+新增 [Core 0.3 多窗口契约](core-0.3.md)。新建用 create(modules, core_version="0.3.0")，原调用仍默认 0.2。project 支持两版，add_segment 限同核心版本。map_point(cell, opens, time_ms, price) 返回净绘图区相对坐标或 None，opens 必须是该格同源同周期、完整升序且唯一的开盘毫秒序列。
 
 Python 3.10+，在仓库根目录运行 `python -m pip install .`。SDK 使用 jsonschema 验证两个版本的封装。容器的 ZIP 和摘要处理使用标准库。所有操作只处理显式传入的数据。
 
