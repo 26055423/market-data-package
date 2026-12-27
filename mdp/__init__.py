@@ -8,7 +8,7 @@ from uuid import uuid4
 from . import container
 from .model import V, MULTI, check, digest, find, index, items, map_point, project, validate
 
-__version__ = "0.4.0"
+__version__ = "0.4.1"
 
 
 def create(modules, *, core_version=V, revision_id=None, created_ms=None):
@@ -115,3 +115,6 @@ def add_segment(package, market_id, donor, donor_id, segment_index=0):
   modules["mdp.coverage"] = summary
  validate(result)
  return result
+
+
+from .editions import edition

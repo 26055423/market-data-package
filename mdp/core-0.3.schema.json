@@ -1931,6 +1931,30 @@
           "propertyNames": {
             "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*)+$"
           }
+        },
+        "note_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "asset_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "trade_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
         }
       }
     },

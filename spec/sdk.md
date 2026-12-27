@@ -1,4 +1,6 @@
-# Python SDK 0.4.0
+# Python SDK 0.4.1
+
+新增 [edition 录制选择与导出](editions.md)。
 
 新增 [Core 0.3 多窗口契约](core-0.3.md)。新建用 create(modules, core_version="0.3.0")，原调用仍默认 0.2。project 支持两版，add_segment 限同核心版本。map_point(cell, opens, time_ms, price) 返回净绘图区相对坐标或 None，opens 必须是该格同源同周期、完整升序且唯一的开盘毫秒序列。
 

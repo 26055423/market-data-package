@@ -178,6 +178,8 @@ def project(p, recording_id, ms, use_checkpoint=True):
  multi = p["core_version"] == MULTI
  if multi:
   state.update(layout=deepcopy(scene["layout"]),active_cell=scene["active_cell"],maximized_cell=None)
+ if multi and "note_ids" in r:
+  state["notes"] = {k:find(state["notes"],k) for k in r["note_ids"]}
  start = 0
  if use_checkpoint:
   for cp in items(p,"checkpoints"):
@@ -322,6 +324,10 @@ def _validate(p):
     ind = find(indicators,key)
     check((ind["market_id"],ind["tf"]) == (c["market_id"],c["tf"]), "indicator binding")
  for r in recs.values():
+  if version == MULTI:
+   for field,objects in (("note_ids",notes),("asset_ids",media),("trade_ids",trades)):
+    for key in r.get(field,[]):
+     find(objects,key)
   end = r["duration_ms"]
   prev = (-1,-1)
   for e in r["events"]:
