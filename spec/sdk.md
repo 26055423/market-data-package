@@ -1,4 +1,4 @@
-# Python SDK 0.4.1
+# Python SDK 0.5.0
 
 新增 [edition 录制选择与导出](editions.md)。
 
@@ -27,3 +27,7 @@ assert mdp.loads(mdp.dumps(package, resources)) == (package, resources)
 | save(path, package, resources)、dumps(package, resources) | 输出 ZIP 文件或字节，校验内嵌资源，已有文件不覆盖。资源键使用安全 ASCII ID。新版本的签名生成未实现 |
 
 补齐返回新字典，调用方保留原资源字典。SDK 不主动连接行情库，不代表券商确认数据真实性。0.1 文件可原样读写和封装，不自动生成缺失的 0.2 字段。旧版特定回放见 [旧样例工具](../tools/reference.py)。基础 SDK 不承担第三方模块的语义校验。签名验证、Parquet、复杂重叠合并、通用迁移、实际媒体播放与交易软件接入见 [后续路线图](roadmap.md)。
+
+## 协作归属投影
+
+SDK 0.5.0 增加 mdp.project_collaboration(package, recording_id, at_ms, hidden_layers=(), muted_authors=())。返回共享场景、可见画线的作者/图层、作者目录及默认 voice 轨在该时刻的有效片段和偏移；不执行网络或音频解码。基础 project 不变。参见[协作模块](collaboration.md)。

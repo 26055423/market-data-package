@@ -76,4 +76,6 @@ def edition(package, resources, *, keep=None, remove=None):
   key = asset["resource_key"]
   check(key in resources, "missing embedded resource")
   output[key] = resources[key]
+ from .collaboration import trim_collaboration
+ trim_collaboration(package,result)
  return _verify(result,output)

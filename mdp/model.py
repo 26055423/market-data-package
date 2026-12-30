@@ -248,11 +248,13 @@ def _validate(p):
  error = next(validator.iter_errors(p),None)
  if error:
   raise ValueError(error.json_path + ": " + error.message[:180])
+ from .collaboration import NAME, supported
  unsupported = []
  for k,m in modules.items():
+  collaboration = k == NAME and supported(p)
   if version == MULTI and k in KNOWN and m["version"] in (LEGACY,V):
    raise ValueError("mixed legacy module in Core 0.3: " + k)
-  if k not in KNOWN or m["version"] != version:
+  if not collaboration and (k not in KNOWN or m["version"] != version):
    check(not m["required"], "unsupported required module " + k)
    unsupported.append(k)
    continue
@@ -368,6 +370,8 @@ def _validate(p):
    if kind+"_id" in trade:
     related = find(trades,trade[kind+"_id"])
     check(related["kind"]==kind and related["market_id"]==trade["market_id"], "trade reference")
+ from .collaboration import supported, validate_collaboration
+ if supported(p):validate_collaboration(p)
  missing = [a["id"] for a in media.values() if a["delivery"]=="reference"]
  pending = any(b["delivery"]=="reference" for m in markets.values() for b in m["series"])
  report = dict(status="partial" if gaps or missing or pending else "unknown" if unsupported else "complete",

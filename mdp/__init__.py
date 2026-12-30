@@ -8,7 +8,7 @@ from uuid import uuid4
 from . import container
 from .model import V, MULTI, check, digest, find, index, items, map_point, project, validate
 
-__version__ = "0.4.1"
+__version__ = "0.5.0"
 
 
 def create(modules, *, core_version=V, revision_id=None, created_ms=None):
@@ -118,3 +118,5 @@ def add_segment(package, market_id, donor, donor_id, segment_index=0):
 
 
 from .editions import edition
+
+from .collaboration import project_collaboration

@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MDP collaboration 0.1.0",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": "0.1.0"
+    },
+    "required": {
+      "const": false
+    },
+    "dependencies": {
+      "type": "object",
+      "required": [
+        "mdp.scenes",
+        "mdp.recordings"
+      ],
+      "additionalProperties": {
+        "const": "0.3.0"
+      }
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "authors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 100000
+        },
+        "layers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "author_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "scene_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            },
+            "required": [
+              "id",
+              "author_id",
+              "scene_id"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 100000
+        },
+        "drawing_bindings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "drawing_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "layer_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            },
+            "required": [
+              "drawing_id",
+              "layer_id"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 100000
+        },
+        "voice_bindings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "recording_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "track_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "asset_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "author_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            },
+            "required": [
+              "recording_id",
+              "track_id",
+              "asset_id",
+              "author_id"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 100000
+        }
+      },
+      "required": [
+        "authors",
+        "layers",
+        "drawing_bindings",
+        "voice_bindings"
+      ],
+      "additionalProperties": false
+    },
+    "checksum": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "required": [
+    "version",
+    "required",
+    "dependencies",
+    "data"
+  ],
+  "additionalProperties": false
+}
