@@ -1,78 +1,91 @@
 # Market Data Package（MDP）· 行情标准包
 
-**把一张复盘图，变成可以逐步查看的分析过程。**
+MDP 是同频项目自研并公开的**行情与复盘数据交换规范**。最小的包可以只带一段行情。完整的包还能描述多窗口图表、指标结果、画线、交易记录以及多人的独立讲解。第三方工具可以直接读取文件，在本地还原某一时刻的图表状态，无需安装同频或连接会议服务。
 
-看一张收盘后的截图，很难回答一个问题。老师画出支撑位时，下一根 K 线已经出现了吗？MDP 把行情推进和讲解进度分开记录。读者可以回到落笔的那一刻，查看当时的行情位置、图表布局和已经画出的线。
+**规范把场景也纳入交换范围。** 同一组 K 线，在小时图上看趋势、在 5 分钟图上标记区域、在 1 分钟图上推演入场，三格图如何排列、各自看到哪一段、讲解者何时切换焦点，都有可读取的数据表示。播放器可以重新绘制这些对象，读者也能在接收端继续缩放和分析。
 
-MDP 是开放的数据格式，仓库提供 Python SDK、命令行工具和合成样例。最小的用法是交换一段行情。做教学时，还可以让几位学员在同一份行情上各自推演，保留不同的判断顺序，再挑出几份作业发给全班。
+[Core 0.3 规范](spec/core-0.3.md) · [JSON Schema](mdp/core-0.3.schema.json) · [Python SDK](spec/sdk.md) · [示例文件](examples/) · [同频桌面版与 Docker 发行页][TongPin]
 
-## 从哪里开始
+## 设计取舍
 
-| 你的目标 | 入口 |
-| --- | --- |
-| 在图表里录制讲解、回看交易或组织复盘 | 使用 [同频 TongPin][TongPin]，由应用负责交互、播放和存储 |
-| 开发导入、导出、分析工具或自己的播放器 | 留在本仓库，直接读取样例。文件处理可以完全在本地完成 |
-| 为同频会议提供建房授权和 WebRTC 信令 | 查看 [PeerDock][PeerDock]。读写 MDP 文件无需启动会议服务 |
+| 设计 | 文件保存什么 | 对接收端的意义 |
+| --- | --- | --- |
+| 两条时间轴 | 市场时间用 UTC 毫秒。每条录制有独立的过程时钟，事件按 `(at_ms, seq)` 排序 | 暂停行情讲解 40 秒，再推进一根 K 线。跳转到某一秒时可以区分当时已有的标注和后来补画的线 |
+| 多源行情与独立录制 | 行情轨以品种引用和来源区分。多条录制可以引用同一段行情，各自拥有初始场景与事件序列 | 两家券商的同名品种保持独立。导师和学员可以复用一份行情，各自保留判断顺序 |
+| 跨屏构图 | 窗格有稳定 ID，布局用相对矩形。视图锚点同时记录市场时间、价格和绘图区相对位置 | 屏幕尺寸变化时，播放器仍能把同一根 K 线放在预期位置。缺少锚点时可以退回到时间和价格范围 |
+| 指标交付 | [指标约定](spec/indicators.md)区分算法定义、初始化状态和输出结果 | 可以只分享私有指标画出的区域。接收端能展示已保存的结果，能否续算取决于算法、初始状态和输入数据 |
+| 协作归属 | [可选协作模块](spec/collaboration.md)把作者关联到图层、图形和语音片段 | 兼容的播放器可以单独隐藏某人的批注或静音。多个作者可在同一条录制内协作，也可分别提交独立录制 |
 
-## 试一次跳转，看看第 10 秒发生了什么
+## 用命令行验证一次视图变化
 
-在仓库根目录使用 Python 3.10 或更高版本。安装后，第一条查询检查文件，第二条查询输出指定时刻的图表状态。
+在仓库根目录使用 Python 3.10 或更高版本。
 
 ```sh
 python -m pip install .
 python -m mdp inspect examples/three-pane.mdp
+python -m mdp seek examples/three-pane.mdp lesson 9999
 python -m mdp seek examples/three-pane.mdp lesson 10000
 ```
 
-[三格样例](examples/three-pane.mdp) 左侧显示小时图，右上和右下分别显示 5 分钟图和 1 分钟图。`inspect` 应报告 `complete`。在 `seek` 输出中找到 `cells.m5.anchor.x`，值为 `0.25`。把最后一个参数改为 `9999` 再试一次，值为 `0.5`。相隔一毫秒，同一行情点从画面中央移到左侧四分之一处。
+[三格样例](examples/three-pane.mdp) 左侧是 H1，右上是 M5，右下是 M1。`inspect` 返回 `complete`。后两条命令按过程毫秒读取同一条录制，比较输出中的 `cells.m5.anchor`。
 
-这正是播放器能在不同尺寸的屏幕上复现构图的原因。文件保留行情点和相对位置，应用按自己的绘图区换算像素。命令行返回 JSON，方便直接写自动化测试。
+| 过程时间 | `time_ms` | `price` | `x` | `y` |
+| --- | ---: | ---: | ---: | ---: |
+| 9,999 ms | 1797592200000 | 2650.50 | 0.50 | 0.50 |
+| 10,000 ms | 1797592200000 | 2650.50 | 0.25 | 0.50 |
 
-## 一份文件如何组织一次复盘
+锚点的时间和价格都没变，屏幕位置从中央移到了左侧四分之一处。SDK 算出目标状态，图表引擎负责换算像素。不同引擎可以有不同的字体、坐标轴和工具栏，规范不要求画面逐像素一致。
 
-| 层次 | 保存什么 | 这样设计的好处 |
-| --- | --- | --- |
-| 行情 | 来源、品种、周期和数据段 | 不同讲解能复用同一份行情，同名品种也能区分券商来源 |
-| 场景 | 窗口布局、每格引用的行情、视野和初始图形 | 一打开就知道讲师从哪里开始看，放大单格后还能恢复原布局 |
-| 录制 | 从初始场景开始，按过程时间排列画线、切换周期、推进行情等事件 | 行情可以暂停，讲解继续。每条独立录制都有自己的进度 |
-| [协作扩展](spec/collaboration.md) | 作者与图层、画线、声音片段的对应关系 | 多人共用一个场景时，播放器可单独隐藏某人的批注或静音，无需复制行情 |
-| [文件容器](spec/container.md) | ZIP 内的 JSON 清单、索引和可选附件 | 同一包中相同附件只存一份，读取时核对长度和摘要。外部引用仍需另行提供 |
+## 从同一份行情导出不同作品
 
-## 选一个接近你用途的样例
+[课堂样例](examples/classroom.mdp) 包含导师、十名学员和一次重交。下面的代码保留导师和三份作业，第二位学员使用重交稿。生成的文件带有这些录制依赖的场景、行情和附件，可以脱离原包打开。
 
-- **做播放器**　从 [Core 0.2 的基础模块](spec/core-0.2.md) 读起，再看 [Core 0.3 的分屏与视图规则](spec/core-0.3.md) 和 [JSON Schema](mdp/core-0.3.schema.json)。[协作样例](examples/collaboration.json) 可用于测试按作者筛选。
-- **整理作业**　[课堂样例](examples/classroom.mdp) 包含导师、十名学员和一次重交。按[独立副本示例](spec/editions.md)选择整条录制，新文件可脱离原包打开。共享场景里的批注仍会保留，发布前请核对内容与授权。
-- **处理不完整的材料**　[双讲师四窗口样例](examples/composite.json) 共享三条行情轨，含模拟成交、字幕和检查点。运行 `python -m mdp inspect examples/composite.mdp` 可看到五个未内嵌资源。用 `python -m mdp pack examples/composite.json my-copy.mdp` 重新打包也不会自动下载音频。
+```python
+import mdp
 
-当前版本为 **Core 0.3.0、Python SDK 0.5.0、容器 0.3.0、可选协作模块 0.1.0**。这些版本独立演进。详见 [Python API](spec/sdk.md)、[Core 0.2 Schema](mdp/core-0.2.schema.json) 和[路线图](spec/roadmap.md)。运行 `python -X utf8 -m unittest discover -s tests -v` 可检查本地实现。
+package, blobs = mdp.load("examples/classroom.mdp")
+selected, media = mdp.edition(package, blobs, keep=["teacher", "s01", "s02-v2", "s03"])
+mdp.save("selected.mdp", selected, media)
+```
 
-## 为什么需要两条时间轴
+**筛选录制不会自动脱敏。** 共享场景中的初始批注和引用行情轨的全部数据段仍会保留。出题时若只允许学员看到某一时刻以前的行情，需要由应用限制交付的数据范围。导出前还应核对姓名、语音和笔记的分享授权。详见[独立副本规则](spec/editions.md)。
 
-打开 [原包 A](examples/lesson-a.json)，再对照 [派生包 B](examples/lesson-b.json)。两份样例使用同一段虚构的 XAUUSD 行情。A 含 1 分钟、5 分钟和 1 小时三个周期，共 73 根 K 线。B 从另一个同源数据集补入 4 根 M15，保留 A 的画线、讲解、笔记和未知扩展。
+## 文件结构与兼容性
 
-| 过程时间 | 市场时间 UTC | 演示内容 |
-| --- | --- | --- |
-| 00:00 | 12:30 | 从初始图表开始 |
-| 00:10 | 12:30 | 创建趋势线 |
-| 00:20 | 12:30 | 标记支撑位 |
-| 00:30 | 12:30 | 标出订单块（OB）区域 |
-| 00:40 | 12:30 | 添加盈亏比计划 |
-| 00:50 | 12:35 | 推进一根 M5，标记模拟入场 |
+[`.mdp` 容器](spec/container.md)使用 ZIP 封装。`manifest.json` 保存数据模块，`index.json` 记录清单与附件索引，`blobs/` 按 SHA-256 存放二进制内容。同一包内相同字节只保存一次。独立副本各自携带所需资源，因此多次导出会占用额外空间。
 
-跳到第 25 秒，只应出现趋势线与支撑位。点选最后一段笔记时，应用可以跳到第 40 秒。播放、高亮、交易模拟和训练数据选择都由应用实现。示例只包含操作和文字，没有音频文件。
+- **完整性有边界。** 长度和摘要用于检查文件与索引是否一致，不能证明作者身份、成交真实性或录制授权。SDK 不执行包内代码，也不自动下载外部资源。
+- **不完整的材料可识别。** [双讲师样例](examples/composite.json)包含四窗场景、模拟成交、字幕和检查点。`inspect` 会返回 `partial` 并列出未内嵌的资源。重新打包不会自动补入这些文件。
+- **扩展独立演进。** 普通读写保留未知可选模块。遇到不支持的必需模块，读取器不能声称完整加载。筛选导出时，SDK 会拒绝无法安全裁剪的依赖。
 
-## 0.1 兼容资料
+```sh
+python -m mdp inspect examples/composite.mdp
+python -m mdp pack examples/composite.json my-copy.mdp
+python -X utf8 -m unittest discover -s tests -v
+```
 
-SDK 仍支持读写旧包。以下资料用于维护旧文件，新项目请优先阅读上面的 0.2 与 0.3 规范。
+## 与同频和 PeerDock 的分工
 
-- [共享行情、独立讲解、配音、音效与字幕（可选模块 0.2.0 草案）](spec/tracks.md)
-- [指标、预热、重绘与范围预设](spec/indicators.md)
-- [Vegas 与私有 OB 回放示例](examples/indicators.json)
-- [核心封装与兼容规则](spec/core.md)
-- [行情、讲解和笔记约定](spec/modules.md)
-- [可选模块与升级实例](spec/evolution.md)
-- [核心 JSON Schema](schemas/core.schema.json)
-- [样例参考实现](tools/reference.py)
+| 项目 | 负责的部分 |
+| --- | --- |
+| 本仓库 · MDP | 文件规范、Python SDK、命令行工具和合成样例。可以离线校验、读取、定位和导出 |
+| [同频 TongPin][TongPin] | 录制、播放、图表交互、训练隔离和存储。文件里的历史交易只供复盘，读取 MDP 不会发送交易指令 |
+| [PeerDock][PeerDock] | 自托管信标服务与会议连接协议。固定会议室扩展用 PRP 账本迁移成员关系。MDP 不携带入会权限，原会议室解散后，已导出的完整包仍可在另一场会议使用 |
+
+## 规范索引
+
+当前版本为 **Core 0.3.0、容器 0.3.0、Python SDK 0.5.0、协作模块 0.1.0**。新建多窗格包时显式指定 `core_version="0.3.0"`。
+
+- [Core 0.2 基础模块](spec/core-0.2.md) · [0.2 Schema](mdp/core-0.2.schema.json) · [Core 0.3 多窗格、视图与检查点](spec/core-0.3.md) · [协作样例](examples/collaboration.json)
+- [Python API](spec/sdk.md) · [路线图与验收边界](spec/roadmap.md)
+
+### 旧版兼容资料
+
+SDK 仍支持读写 0.1 文件。[原包 A](examples/lesson-a.json)与[派生包 B](examples/lesson-b.json)演示在保留画线、讲解、笔记和未知扩展的同时补入同源 M15 数据。A 中市场时间从 12:30 暂停到讲解第 40 秒，随后在第 50 秒推进到 12:35。讲解第 25 秒只应出现趋势线和支撑位。
+
+- [核心封装](spec/core.md) · [行情、讲解和笔记](spec/modules.md) · [旧版 Schema](schemas/core.schema.json)
+- [媒体轨道草案](spec/tracks.md) · [Vegas 与私有 OB 指标示例](examples/indicators.json)
+- [可选模块与升级实例](spec/evolution.md) · [样例参考实现](tools/reference.py)
 
 [TongPin]: https://github.com/26055423/TongPin
 [PeerDock]: https://github.com/26055423/PeerDock
