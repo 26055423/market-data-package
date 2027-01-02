@@ -4,7 +4,7 @@ MDP 是同频项目自研并公开的**行情与复盘数据交换规范**。最
 
 **规范把场景也纳入交换范围。** 同一组 K 线，在小时图上看趋势、在 5 分钟图上标记区域、在 1 分钟图上推演入场，三格图如何排列、各自看到哪一段、讲解者何时切换焦点，都有可读取的数据表示。播放器可以重新绘制这些对象，读者也能在接收端继续缩放和分析。
 
-[Core 0.3 规范](spec/core-0.3.md) · [JSON Schema](mdp/core-0.3.schema.json) · [Python SDK](spec/sdk.md) · [示例文件](examples/) · [同频桌面版与 Docker 发行页][TongPin]
+[架构与数据流](spec/architecture.md) · [Core 0.3 规范](spec/core-0.3.md) · [JSON Schema](mdp/core-0.3.schema.json) · [Python SDK](spec/sdk.md) · [示例文件](examples/) · [同频桌面版与 Docker 发行页][TongPin]
 
 ## 像游戏录像一样回放交易
 
@@ -78,7 +78,7 @@ python -X utf8 -m unittest discover -s tests -v
 | --- | --- |
 | 本仓库 · MDP | 文件规范、Python SDK、命令行工具和合成样例。可以离线校验、读取、定位和导出 |
 | [同频 TongPin][TongPin] | 录制、播放、图表交互、训练隔离和存储。文件里的历史交易只供复盘，读取 MDP 不会发送交易指令 |
-| [PeerDock][PeerDock] | 自托管信标服务与会议连接协议。固定会议室扩展用 PRP 账本迁移成员关系。MDP 不携带入会权限，原会议室解散后，已导出的完整包仍可在另一场会议使用 |
+| [PeerDock][PeerDock] | 会议协调协议与参考实现。部署的服务实例称为信标服。固定会议室扩展用 PRP 会议室账本迁移成员关系。MDP 不携带入会权限，原会议室解散后，已导出的完整包仍可在另一场会议使用 |
 
 ## 规范索引
 
