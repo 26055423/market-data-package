@@ -11,7 +11,9 @@
 | 0.2 数据契约 | 多源、多品种、场景、独立讲解、媒体轨、对象关联、扩展接口和模块结构 | 综合样例中两家券商的同名品种独立，四窗与单窗可共享行情，讲解时间彼此独立。旧版单场景、无录制和含未知扩展的 0.1 数据均可读取 |
 | 0.3 基础工具 | Python 基础 SDK、JSON 清单、ZIP 容器、二进制资源、内容去重与 SHA-256 校验 | 打包后在空目录重读，比较数据与资源字节。相同内容仅保存一份。篡改、缺失、重复路径或越界输入不得静默通过 |
 
-现有回归入口为 [契约测试](../tests/test_core02.py)。运行 `python -m unittest discover -s tests -v`。0.1 的 [原包](../examples/lesson-a.json) 和 [派生包](../examples/lesson-b.json) 应保留为兼容性基线。新增版本另建样例，不通过重写旧文件消除差异。
+目前 SDK 已支持 [Core 0.2](../tests/test_core02.py)、[Core 0.3 分屏](../tests/test_core03.py)、[独立录制副本](../tests/test_editions.py)和[协作归属](../tests/test_collaboration.py)。下文 0.4 至 0.6 是验收阶段编号，与 SDK 的版本号无关。产品的实际集成进度见[同频文档][TongPin]。
+
+运行 `python -X utf8 -m unittest discover -s tests -v`。0.1 的 [原包](../examples/lesson-a.json) 和 [派生包](../examples/lesson-b.json) 应保留为兼容性基线。新增版本另建样例，不通过重写旧文件消除差异。
 
 ## 0.4 静态复盘与真实数据接入
 
@@ -51,3 +53,5 @@
 - 至少两套独立实现通过跨版本、跨平台、离线重读和未知扩展保留测试。对不支持的必需能力拒绝错误解释。
 - 使用真实但获准分发的脱敏样本复核行情、图表与媒体同步。记录实测环境、偏差和不能重现的情形。
 - 发布独立的标准支持矩阵、SDK 功能表和应用验收记录。选配模块可独立演进，未完成的产品功能不应被列为核心格式保证。
+
+[TongPin]: https://github.com/26055423/TongPin
